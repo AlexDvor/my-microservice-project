@@ -1,0 +1,37 @@
+replicaCount: 2
+
+image:
+  repository: ""
+  tag: lesson-7
+  pullPolicy: IfNotPresent
+
+containerPort: 8000
+
+service:
+  type: LoadBalancer
+  port: 80
+  publicSubnetIds: []
+
+config:
+  DJANGO_DEBUG: "0"
+  DJANGO_ALLOWED_HOSTS: "localhost,127.0.0.1"
+  POSTGRES_DB: django_db
+  POSTGRES_USER: django_user
+
+existingSecret: django-secrets
+
+postgres:
+  image: postgres:16-alpine
+
+resources:
+  requests:
+    cpu: 100m
+    memory: 128Mi
+  limits:
+    memory: 256Mi
+
+autoscaling:
+  enabled: true
+  minReplicas: 2
+  maxReplicas: 6
+  targetCPUUtilizationPercentage: 70
