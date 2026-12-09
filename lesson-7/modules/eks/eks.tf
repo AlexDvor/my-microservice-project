@@ -28,7 +28,12 @@ resource "aws_eks_node_group" "main" {
   scaling_config {
     min_size     = 2
     desired_size = 2
-    max_size     = 2
+    max_size     = 4
+  }
+
+  lifecycle {
+    # Cluster Autoscaler manages the desired size after the group is created.
+    ignore_changes = [scaling_config[0].desired_size]
   }
 
   depends_on = [aws_iam_role_policy_attachment.nodes]
