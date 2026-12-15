@@ -1,0 +1,19 @@
+controller:
+  numExecutors: 0
+  serviceType: ClusterIP
+  admin:
+    createSecret: false
+    existingSecret: jenkins-admin
+  JCasC:
+    defaultConfig: true
+
+agent:
+  enabled: true
+
+serviceAccountAgent:
+  create: true
+  automountServiceAccountToken: false
+
+persistence:
+  enabled: true
+  size: 8Gi

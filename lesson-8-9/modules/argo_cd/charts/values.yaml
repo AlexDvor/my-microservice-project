@@ -1,0 +1,8 @@
+repoURL: ""
+revision: main
+chartPath: charts/django-app
+destinationNamespace: lesson-8-9
+
+django:
+  imageRepository: ""
+  publicSubnetIds: []

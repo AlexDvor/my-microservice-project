@@ -1,0 +1,33 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  annotations:
+    eks.amazonaws.com/skip-containers: "jnlp,git,yq"
+spec:
+  serviceAccountName: jenkins-builder
+  automountServiceAccountToken: false
+  securityContext:
+    runAsUser: 0
+    runAsGroup: 0
+  containers:
+    - name: kaniko
+      image: ghcr.io/osscontainertools/kaniko:v1.28.4-debug
+      command: ["/busybox/sleep"]
+      args: ["99d"]
+      securityContext:
+        allowPrivilegeEscalation: false
+      env:
+        - name: AWS_EC2_METADATA_DISABLED
+          value: "true"
+    - name: git
+      image: alpine/git:v2.49.1
+      command: ["sleep"]
+      args: ["99d"]
+      securityContext:
+        allowPrivilegeEscalation: false
+    - name: yq
+      image: mikefarah/yq:4.48.1
+      command: ["sleep"]
+      args: ["99d"]
+      securityContext:
+        allowPrivilegeEscalation: false

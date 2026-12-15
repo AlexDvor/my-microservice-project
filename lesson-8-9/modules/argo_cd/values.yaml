@@ -1,0 +1,6 @@
+crds:
+  install: true
+
+server:
+  service:
+    type: ClusterIP
