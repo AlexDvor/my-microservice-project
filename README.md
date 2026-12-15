@@ -6,11 +6,13 @@
 flowchart LR
     A["Гілка lesson-8-9 · Django і Dockerfile"] --> B["Jenkins · Git і Kaniko"]
     B -->|"Публікація образу"| C["Amazon ECR"]
-    B -->|"Оновлення image.tag"| D["Окремий GitOps-репозиторій · main"]
+    B -->|"Оновлення image.tag"| D["AlexDvor/django-gitops · main"]
     D -->|"Автоматична синхронізація"| E["Argo CD"]
     E --> F["Django в EKS"]
     C -->|"Завантаження образу"| F
 ```
+
+Jenkins оновлює `charts/django-app/values.yaml` у гілці `main`, а Argo CD читає звідти Helm-чарт. [GitOps-репозиторій `AlexDvor/django-gitops`](https://github.com/AlexDvor/django-gitops)
 
 ## 1. Перед запуском
 
@@ -18,14 +20,14 @@ flowchart LR
 
 `lesson-8-9` читає назву EKS, URL ECR та публічні підмережі зі state уроку 7 і використовує його IAM OIDC provider. State цього завдання зберігається під окремим ключем `lesson-8-9/terraform.tfstate` у бакеті уроку 5. Використовуйте AWS-профіль із доступом до state, IAM, EKS і ECR та правами адміністратора вже створеного кластера. Публічний API EKS має дозволяти ваш CIDR.
 
-Потрібні два репозиторії. Код і Jenkinsfile публікуються у гілці `lesson-8-9` поточного репозиторію. У другому репозиторії GitHub, наприклад `django-gitops`, гілка `main` містить лише файли розгортання. Для першого запуску створіть його з початковим README, щоб існувала `main`. Публічний GitOps-репозиторій можна читати без токена. Для приватного виконайте додатковий крок нижче.
+Потрібні два репозиторії. Код і Jenkinsfile публікуються у гілці `lesson-8-9` поточного репозиторію. Гілка `main` GitOps-репозиторію `django-gitops` містить Helm-чарт Django. Крок 2 описує початкове копіювання чарта. Якщо чарт уже є в GitOps, достатньо задати його URL у змінній `TF_VAR_gitops_repo_url`. Публічний GitOps-репозиторій можна читати без токена. Для приватного виконайте додатковий крок нижче.
 
 ## 2. Скопіювати початковий чарт у GitOps
 
 Виконайте з кореня поточного репозиторію. У GitOps-репозиторії має вийти шлях `charts/django-app/values.yaml`. Тег `bootstrap` у файлі є початковим значенням. Перший успішний Jenkins build замінить його реальним тегом.
 
 ```powershell
-$env:TF_VAR_gitops_repo_url = "https://github.com/YOUR-USER/django-gitops.git"
+$env:TF_VAR_gitops_repo_url = "https://github.com/AlexDvor/django-gitops.git"
 $gitopsCheckout = Join-Path (Split-Path (Get-Location).Path -Parent) 'django-gitops'
 git clone --branch main $env:TF_VAR_gitops_repo_url $gitopsCheckout
 New-Item -ItemType Directory -Force (Join-Path $gitopsCheckout 'charts') | Out-Null
