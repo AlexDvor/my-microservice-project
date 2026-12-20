@@ -1,3 +1,7 @@
+# Домашнє завдання — модуль Terraform для RDS та Aurora
+
+Приклад Terraform і багаторазовий модуль лежать у каталозі `lesson-db-module`. Приклад виклику, усі змінні та формат здачі описані в [README модуля RDS](lesson-db-module/README.md).
+
 # Домашнє завдання 8–9 — Jenkins і Argo CD
 
 Навчальний CI/CD для Django з уроку 4 у кластері EKS з уроку 7. Terraform встановлює Jenkins і Argo CD через Helm, а для сховища Jenkins додає EBS CSI Driver і StorageClass `jenkins-gp3`.
