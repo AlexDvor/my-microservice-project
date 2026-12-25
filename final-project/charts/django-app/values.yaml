@@ -1,0 +1,38 @@
+replicaCount: 2
+
+image:
+  repository: ""
+  tag: bootstrap
+  pullPolicy: IfNotPresent
+
+containerPort: 8000
+
+service:
+  port: 80
+
+config:
+  DJANGO_DEBUG: "0"
+  DJANGO_ALLOWED_HOSTS: "localhost,127.0.0.1"
+  PGSSLMODE: require
+
+database:
+  host: ""
+  port: 5432
+  name: ""
+  secret_arn: ""
+  region: ""
+
+existingSecret: django-app-secret
+
+resources:
+  requests:
+    cpu: 100m
+    memory: 128Mi
+  limits:
+    memory: 256Mi
+
+autoscaling:
+  enabled: true
+  minReplicas: 2
+  maxReplicas: 6
+  targetCPUUtilizationPercentage: 70

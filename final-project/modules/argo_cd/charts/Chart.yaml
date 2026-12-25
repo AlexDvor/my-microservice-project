@@ -1,0 +1,5 @@
+apiVersion: v2
+name: final-project-apps
+description: Argo CD application for the Django GitOps repository
+type: application
+version: 0.1.0

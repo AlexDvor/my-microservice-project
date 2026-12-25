@@ -1,0 +1,13 @@
+repoURL: ""
+revision: main
+chartPath: charts/final-django
+destinationNamespace: django
+
+django:
+  imageRepository: ""
+  database:
+    host: ""
+    port: 5432
+    name: ""
+    secret_arn: ""
+    region: ""

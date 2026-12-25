@@ -1,0 +1,11 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: {{ .Release.Name }}-config
+data:
+  {{- range $name, $value := .Values.config }}
+  {{ $name }}: {{ $value | quote }}
+  {{- end }}
+  POSTGRES_DB: {{ required "Set database.name" .Values.database.name | quote }}
+  POSTGRES_HOST: {{ required "Set database.host" .Values.database.host | quote }}
+  POSTGRES_PORT: {{ .Values.database.port | quote }}
